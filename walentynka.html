@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walentynka dla Jakuba</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        #hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff69b4;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        #bunny {
+            position: fixed;
+            top: 20%;
+            left: 10%;
+            z-index: 2;
+        }
+        #question {
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 3;
+            text-align: center;
+        }
+        .btn {
+            position: fixed;
+            top: 60%;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 4;
+            transition: all 0.3s;
+        }
+        #no {
+            left: 40%;
+            background: #ff6b6b;
+            color: white;
+        }
+        #no:hover {
+            transform: translateX(100px);
+        }
+        #yes {
+            left: 55%;
+            background: #4ecdc4;
+            color: white;
+        }
+        #celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+            z-index: 5;
+        }
+        #dancingDog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            color: #ff1493;
+            display: none;
+            z-index: 6;
+            animation: dance 1s infinite;
+        }
+        @keyframes dance {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            25% { transform: translate(-50%, -50%) rotate(-10deg) scale(1.1); }
+            75% { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
+        }
+        #loveText {
+            position: fixed;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            color: #ff1493;
+            display: none;
+            z-index: 6;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="hearts"></canvas>
+    <canvas id="bunny" width="300" height="300"></canvas>
+    <div id="question">Czy zostaniesz moją walentynką Jakubie?</div>
+    <button id="no" class="btn">Nie</button>
+    <button id="yes" class="btn">Tak</button>
+    <div id="celebration">
+        <canvas id="fireworks" width="800" height="600" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"></canvas>
+    </div>
+    <div id="dancingDog">🐕💃</div>
+    <div id="loveText">Kocham Cię!</div>
+
+    <script>
+        // Animowane serduszka
+        const heartsCanvas = document.getElementById('hearts');
+        const heartsCtx = heartsCanvas.getContext('2d');
+        heartsCanvas.width = window.innerWidth;
+        heartsCanvas.height = window.innerHeight;
+        const hearts = [];
+        for (let i = 0; i < 20; i++) {
+            hearts.push({
+                x: Math.random() * heartsCanvas.width,
+                y: heartsCanvas.height + Math.random() * 100,
+                size: Math.random() * 20 + 10,
+                speed: Math.random() * 2 + 0.5
+            });
+        }
+        function animateHearts() {
+            heartsCtx.clearRect(0, 0, heartsCanvas.width, heartsCanvas.height);
+            hearts.forEach((heart, i) => {
+                heartsCtx.save();
+                heartsCtx.translate(heart.x, heart.y);
+                heartsCtx.globalAlpha = 0.5;
+                heartsCtx.fillText('❤️', 0, 0);
+                heartsCtx.restore();
+                heart.y -= heart.speed;
+                if (heart.y < 0) heart.y = heartsCanvas.height;
+            });
+            requestAnimationFrame(animateHearts);
+        }
+        animateHearts();
+
+        // Rysunek króliczka z kwiatkami (Canvas)
+        const bunnyCanvas = document.getElementById('bunny');
+        const bunnyCtx = bunnyCanvas.getContext('2d');
+        function drawBunny() {
+            bunnyCtx.clearRect(0, 0, 300, 300);
+            // Ucho 1
+            bunnyCtx.fillStyle = '#ffdbac';
+            bunnyCtx.beginPath();
+            bunnyCtx.ellipse(80, 40, 20, 50, 0.3, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            // Ucho 2
+            bunnyCtx.beginPath();
+            bunnyCtx.ellipse(140, 40, 20, 50, -0.3, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            // Głowa
+            bunnyCtx.beginPath();
+            bunnyCtx.arc(110, 100, 50, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            // Oczy
+            bunnyCtx.fillStyle = '#fff';
+            bunnyCtx.beginPath();
+            bunnyCtx.arc(95, 90, 8, 0, Math.PI * 2);
+            bunnyCtx.arc(125, 90, 8, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            bunnyCtx.fillStyle = '#000';
+            bunnyCtx.beginPath();
+            bunnyCtx.arc(97, 88, 3, 0, Math.PI * 2);
+            bunnyCtx.arc(127, 88, 3, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            // Nos
+            bunnyCtx.fillStyle = '#ff69b4';
+            bunnyCtx.beginPath();
+            bunnyCtx.arc(110, 105, 4, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            // Kwiatki
+            bunnyCtx.fillStyle = '#ff1493';
+            bunnyCtx.beginPath();
+            bunnyCtx.arc(160, 120, 15, 0, Math.PI * 2);
+            bunnyCtx.arc(170, 110, 12, 0, Math.PI * 2);
+            bunnyCtx.arc(180, 125, 10, 0, Math.PI * 2);
+            bunnyCtx.fill();
+            bunnyCtx.strokeStyle = '#32cd32';
+            bunnyCtx.lineWidth = 5;
+            bunnyCtx.lineCap = 'round';
+            bunnyCtx.beginPath();
+            bunnyCtx.moveTo(175, 105);
+            bunnyCtx.lineTo(175, 80);
+            bunnyCtx.stroke();
+        }
+        drawBunny();
+
+        // Uciekający "Nie"
+        const noBtn = document.getElementById('no');
+        noBtn.addEventListener('mouseenter', (e) => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            noBtn.style.left = Math.random() * maxX + 'px';
+            noBtn.style.top = Math.random() * maxY + 'px';
+        });
+
+        // "Tak" - fajerwerki i taniec
+        const yesBtn = document.getElementById('yes');
+        const celebration = document.getElementById('celebration');
+        const fireworksCanvas = document.getElementById('fireworks');
+        const ctx = fireworksCanvas.getContext('2d');
+        const dancingDog = document.getElementById('dancingDog');
+        const loveText = document.getElementById('loveText');
+        let fireworks = [];
+        const max_fireworks = 10;
+        const max_sparks = 100;
+
+        function initFireworks() {
+            fireworks = [];
+            for (let i = 0; i < max_fireworks; i++) {
+                let firework = { sparks: [] };
+                for (let n = 0; n < max_sparks; n++) {
+                    let spark = {
+                        vx: Math.random() * 10 + 1,
+                        vy: Math.random() * 10 + 1,
+                        weight: Math.random() * 0.3 + 0.03,
+                        red: Math.random(),
+                        green: Math.random(),
+                        blue: Math.random()
+                    };
+                    if (Math.random() > 0.5) spark.vx = -spark.vx;
+                    if (Math.random() > 0.5) spark.vy = -spark.vy;
+                    firework.sparks.push(spark);
+                }
+                fireworks.push(firework);
+                resetFirework(firework);
+            }
+        }
+
+        function resetFirework(firework) {
+            firework.x = Math.random() * 800;
+            firework.y = 600;
+            firework.age = 0;
+            firework.phase = 'fly';
+        }
+
+        function explode() {
+            ctx.clearRect(0, 0, 800, 600);
+            fireworks.forEach((firework) => {
+                if (firework.phase === 'explode') {
+                    firework.sparks.forEach((spark) => {
+                        for (let i = 0; i < 10; i++) {
+                            let trailAge = firework.age + i;
+                            let x = firework.x + spark.vx * trailAge;
+                            let y = firework.y + spark.vy * trailAge + spark.weight * trailAge * trailAge;
+                            let fade = i * 20 - firework.age * 2;
+                            let r = Math.floor(spark.red * 255 * fade / 20);
+                            let g = Math.floor(spark.green * 255 * fade / 20);
+                            let b = Math.floor(spark.blue * 255 * fade / 20);
+                            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 1)`;
+                            ctx.fillRect(x, y, 3, 3);
+                        }
+                    });
+                    firework.age++;
+                    if (firework.age > 100) resetFirework(firework);
+                } else {
+                    firework.y -= 8;
+                    for (let spark = 0; spark < 20; spark++) {
+                        ctx.fillStyle = `hsl(${Math.random()*60 + 300}, 100%, 50%)`;
+                        ctx.fillRect(firework.x + Math.random()*10 - 5, firework.y + spark * 3, 3, 3);
+                    }
+                    if (firework.y < 200) firework.phase = 'explode';
+                }
+            });
+            requestAnimationFrame(explode);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            question.style.display = 'none';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            celebration.style.display = 'block';
+            dancingDog.style.display = 'block';
+            loveText.style.display = 'block';
+            initFireworks();
+            requestAnimationFrame(explode);
+        });
+    </script>
+</body>
+</html>
